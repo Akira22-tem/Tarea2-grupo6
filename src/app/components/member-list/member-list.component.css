@@ -1,0 +1,229 @@
+/* Contenedor principal */
+.list-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 20px;
+  font-family: "Arial", sans-serif;
+}
+
+/* Card de la lista */
+.list-card {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+  padding: 40px;
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 3px solid #e94560;
+  padding-bottom: 20px;
+}
+
+.title {
+  font-size: 2em;
+  color: #1a1a2e;
+  margin: 0;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #e94560;
+  font-size: 1em;
+  margin: 10px 0 0 0;
+  font-weight: 600;
+}
+
+/* Loading y Empty State */
+.loading,
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.2em;
+  color: #666;
+}
+
+/* Tabla */
+.table-container {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.members-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.members-table thead {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: white;
+}
+
+.members-table th {
+  padding: 15px 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.members-table tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.members-table tbody tr:hover {
+  background-color: #f8f9fa;
+  transform: scale(1.01);
+}
+
+.members-table tbody tr.inactive {
+  opacity: 0.6;
+  background-color: #fff5f5;
+}
+
+.members-table td {
+  padding: 15px 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+.name-cell {
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.disciplines-cell {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Badges de Plan */
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge.basico {
+  background: #6c757d;
+  color: white;
+}
+
+.badge.premium {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.badge.elite {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+/* Botón de estado */
+.status-btn {
+  padding: 6px 15px;
+  border: none;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.status-btn.active {
+  background: #28a745;
+  color: white;
+}
+
+.status-btn.inactive-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.status-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Acciones */
+.actions-cell {
+  text-align: center;
+}
+
+.btn-delete {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #dc3545;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-delete:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* Resumen */
+.summary {
+  margin-top: 30px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.summary p {
+  margin: 8px 0;
+  font-size: 16px;
+  color: #1a1a2e;
+}
+
+.summary strong {
+  color: #e94560;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .members-table {
+    font-size: 12px;
+  }
+
+  .members-table th,
+  .members-table td {
+    padding: 10px 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .list-card {
+    padding: 20px;
+  }
+
+  .table-container {
+    overflow-x: scroll;
+  }
+
+  .members-table {
+    min-width: 800px;
+  }
+}

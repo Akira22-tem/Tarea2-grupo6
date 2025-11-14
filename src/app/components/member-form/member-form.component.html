@@ -1,0 +1,185 @@
+<div class="form-container">
+  <div class="form-card">
+    <div class="header">
+      <h1 class="title">KBG GYM</h1>
+      <p class="subtitle">Registro de Miembros - Spirit de Lucha</p>
+    </div>
+
+    <form [formGroup]="memberForm" (ngSubmit)="guardar()">
+      <!-- Nombre -->
+      <div class="form-group">
+        <label for="nombre">Nombre *</label>
+        <input
+          type="text"
+          id="nombre"
+          formControlName="nombre"
+          class="form-control"
+          [class.invalid]="nombre?.invalid && nombre?.touched"
+          placeholder="Ingresa tu nombre"
+        />
+        <div class="error-message" *ngIf="nombre?.invalid && nombre?.touched">
+          <span *ngIf="nombre?.errors?.['required']"
+            >El nombre es requerido</span
+          >
+          <span *ngIf="nombre?.errors?.['minlength']">Mínimo 3 caracteres</span>
+        </div>
+      </div>
+
+      <!-- Apellido -->
+      <div class="form-group">
+        <label for="apellido">Apellido *</label>
+        <input
+          type="text"
+          id="apellido"
+          formControlName="apellido"
+          class="form-control"
+          [class.invalid]="apellido?.invalid && apellido?.touched"
+          placeholder="Ingresa tu apellido"
+        />
+        <div
+          class="error-message"
+          *ngIf="apellido?.invalid && apellido?.touched"
+        >
+          <span *ngIf="apellido?.errors?.['required']"
+            >El apellido es requerido</span
+          >
+          <span *ngIf="apellido?.errors?.['minlength']"
+            >Mínimo 3 caracteres</span
+          >
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="form-control"
+          [class.invalid]="email?.invalid && email?.touched"
+          placeholder="ejemplo@correo.com"
+        />
+        <div class="error-message" *ngIf="email?.invalid && email?.touched">
+          <span *ngIf="email?.errors?.['required']">El email es requerido</span>
+          <span *ngIf="email?.errors?.['email']">Email inválido</span>
+        </div>
+      </div>
+
+      <!-- Teléfono -->
+      <div class="form-group">
+        <label for="telefono">Teléfono *</label>
+        <input
+          type="tel"
+          id="telefono"
+          formControlName="telefono"
+          class="form-control"
+          [class.invalid]="telefono?.invalid && telefono?.touched"
+          placeholder="0987654321"
+        />
+        <div
+          class="error-message"
+          *ngIf="telefono?.invalid && telefono?.touched"
+        >
+          <span *ngIf="telefono?.errors?.['required']"
+            >El teléfono es requerido</span
+          >
+          <span *ngIf="telefono?.errors?.['pattern']"
+            >Debe tener 10 dígitos</span
+          >
+        </div>
+      </div>
+
+      <!-- Fecha de Nacimiento -->
+      <div class="form-group">
+        <label for="fechaNacimiento">Fecha de Nacimiento *</label>
+        <input
+          type="date"
+          id="fechaNacimiento"
+          formControlName="fechaNacimiento"
+          class="form-control"
+          [class.invalid]="fechaNacimiento?.invalid && fechaNacimiento?.touched"
+        />
+        <div
+          class="error-message"
+          *ngIf="fechaNacimiento?.invalid && fechaNacimiento?.touched"
+        >
+          La fecha de nacimiento es requerida
+        </div>
+      </div>
+
+      <!-- Género (Radio Buttons) -->
+      <div class="form-group">
+        <label>Género *</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" formControlName="genero" value="Masculino" />
+            <span>Masculino</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" formControlName="genero" value="Femenino" />
+            <span>Femenino</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" formControlName="genero" value="Otro" />
+            <span>Otro</span>
+          </label>
+        </div>
+        <div class="error-message" *ngIf="genero?.invalid && genero?.touched">
+          Debe seleccionar un género
+        </div>
+      </div>
+
+      <!-- Plan (Select/Dropdown) -->
+      <div class="form-group">
+        <label for="planMembership">Plan de Membresía *</label>
+        <select
+          id="planMembership"
+          formControlName="planMembership"
+          class="form-control"
+          [class.invalid]="planMembership?.invalid && planMembership?.touched"
+        >
+          <option value="">Seleccione un plan</option>
+          <option *ngFor="let plan of planes" [value]="plan">
+            {{ plan }}
+          </option>
+        </select>
+        <div
+          class="error-message"
+          *ngIf="planMembership?.invalid && planMembership?.touched"
+        >
+          Debe seleccionar un plan
+        </div>
+      </div>
+
+      <!-- Disciplinas (Checkboxes) -->
+      <div class="form-group">
+        <label>Disciplinas de Interés *</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label" *ngFor="let disciplina of disciplinas">
+            <input
+              type="checkbox"
+              [value]="disciplina"
+              (change)="onDisciplinaChange(disciplina, $event)"
+            />
+            <span>{{ disciplina }}</span>
+          </label>
+        </div>
+        <div
+          class="error-message"
+          *ngIf="disciplinasControl?.invalid && disciplinasControl?.touched"
+        >
+          Selecciona al menos una disciplina
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">Registrar Miembro</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelar()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

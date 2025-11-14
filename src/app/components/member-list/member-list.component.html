@@ -1,0 +1,79 @@
+<div class="list-container">
+  <div class="list-card">
+    <div class="header">
+      <h2 class="title">📋 Miembros de KBG Gym</h2>
+      <p class="subtitle">Gestión de membresías activas</p>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading">
+      <p>Cargando miembros... ⏳</p>
+    </div>
+
+    <!-- Lista vacía -->
+    <div *ngIf="!loading && members.length === 0" class="empty-state">
+      <p>🥋 No hay miembros registrados aún</p>
+    </div>
+
+    <!-- Tabla de miembros -->
+    <div *ngIf="!loading && members.length > 0" class="table-container">
+      <table class="members-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Plan</th>
+            <th>Disciplinas</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let member of members" [class.inactive]="!member.activo">
+            <td class="name-cell">{{ member.nombre }} {{ member.apellido }}</td>
+            <td>{{ member.email }}</td>
+            <td>{{ member.telefono }}</td>
+            <td>
+              <span
+                class="badge"
+                [class.premium]="member.planMembership === 'Premium'"
+                [class.elite]="member.planMembership === 'Elite'"
+                [class.basico]="member.planMembership === 'Basico'"
+              >
+                {{ member.planMembership }}
+              </span>
+            </td>
+            <td class="disciplines-cell">
+              {{ getDisciplinas(member.disciplinas) }}
+            </td>
+            <td>
+              <button
+                class="status-btn"
+                [class.active]="member.activo"
+                [class.inactive-btn]="!member.activo"
+                (click)="toggleActive(member)"
+              >
+                {{ member.activo ? "✅ Activo" : "❌ Inactivo" }}
+              </button>
+            </td>
+            <td class="actions-cell">
+              <button
+                class="btn-delete"
+                (click)="deleteMember(member.id, member.nombre)"
+              >
+                🗑️ Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Resumen -->
+    <div *ngIf="!loading && members.length > 0" class="summary">
+      <p><strong>Total de miembros:</strong> {{ members.length }}</p>
+      <p><strong>Miembros activos:</strong> {{ getActiveMembersCount() }}</p>
+    </div>
+  </div>
+</div>
